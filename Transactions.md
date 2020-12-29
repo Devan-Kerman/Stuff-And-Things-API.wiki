@@ -23,7 +23,19 @@ if(tank.tryTake(1 lava).amount = 1) { // returns true
    }
 }
 ```
+or, another example, any container (or system of containers) for which extraction influences its ability to be inserted is an invalid container.
+```java
+CauldronParticipant from = ...
+CauldronParticipant to = ...
 
+if(from.tryTake(1 lava).amount = 1) { // returns true
+   if(to.tryPut(1 lava).amount = 1) { // returns true
+      assert tank.take(1 lava) == 1; // pass
+            // because cauldrons are blockstate containers, they can emit block updates, so imagine there is a BUD that pushes the second container
+      assert tank.put(1 lava) == 1; // fail, the cauldron has moved out of the way
+   }
+}
+```
 ### So how do we fix this? 
 Let's take a step back.
 
